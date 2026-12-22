@@ -32,3 +32,12 @@ next-env.d.ts
 /.gradle/
 # secrets
 VERCEL_ENV.txt
+
+# local machine config
+local.properties
+
+# crash/log dumps
+hs_err_pid*.log
+replay_pid*.log
+.kotlin/
+ui_dump*.xml

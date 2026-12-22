@@ -1,6 +1,0 @@
-{
-  "name": "ShopGrad",
-  "description": "Your favorite shopping destination for electronics, fashion, home goods, and more.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
