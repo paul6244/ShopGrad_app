@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">ShopGrad</string>
+    <string name="title_home">Shop</string>
+    <string name="title_categories">Categories</string>
+    <string name="title_favorites">Favorites</string>
+    <string name="title_profile">Profile</string>
+    <string name="title_cart">My Cart</string>
+    <string name="title_checkout">Checkout</string>
+    <string name="title_orders">My Orders</string>
+    <string name="title_wishlist">Wishlist</string>
+    <string name="title_settings">Settings</string>
+</resources>

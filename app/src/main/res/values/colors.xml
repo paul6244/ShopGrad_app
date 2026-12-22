@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary_rose">#F43F5E</color>
+    <color name="primary_purple">#A855F7</color>
+    <color name="bg_light">#FFF1F2</color>
+    <color name="bg_dark">#111827</color>
+</resources>

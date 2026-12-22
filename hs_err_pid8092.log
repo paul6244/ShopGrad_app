@@ -1,0 +1,267 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (malloc) failed to allocate 1048576 bytes. Error detail: AllocateHeap
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   This process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Unscaled Compressed Oops mode in which the Java heap is
+#     placed in the first 4GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 4GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (allocation.cpp:42), pid=8092, tid=17624
+#
+# JRE version:  (25.0.4.1) (build )
+# Java VM: OpenJDK 64-Bit Server VM (25.0.4.1+-16960414-b635.79, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Xmx64m -Xms64m -Dorg.gradle.appname=gradlew D:\shopgrad\\gradle\wrapper\gradle-wrapper.jar assembleDebug --console=plain -q
+
+Host: AMD Ryzen 5 PRO 4650U with Radeon Graphics, 12 cores, 15G,  Windows 11 , 64 bit Build 26100 (10.0.26100.3575)
+Time: Mon Dec 21 10:20:09 2026 Greenwich Standard Time elapsed time: 0.029762 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0000021a984b1690):  JavaThread "Unknown thread" [_thread_in_vm, id=17624, stack(0x00000081a2400000,0x00000081a2500000) (1024K)]
+
+Stack: [0x00000081a2400000,0x00000081a2500000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x7c1979]  (no source info available)
+V  [jvm.dll+0x78b76d]  (no source info available)
+V  [jvm.dll+0xa143bf]  (no source info available)
+V  [jvm.dll+0xa16a44]  (no source info available)
+V  [jvm.dll+0xa17143]  (no source info available)
+V  [jvm.dll+0x30aae6]  (no source info available)
+V  [jvm.dll+0xf4437]  (no source info available)
+V  [jvm.dll+0x3d3f85]  (no source info available)
+V  [jvm.dll+0x3ca0a1]  (no source info available)
+V  [jvm.dll+0x9d793f]  (no source info available)
+V  [jvm.dll+0x465c52]  (no source info available)
+V  [jvm.dll+0x9bb742]  (no source info available)
+V  [jvm.dll+0x508a7e]  (no source info available)
+V  [jvm.dll+0x50a301]  (no source info available)
+C  [jli.dll+0x5401]  (no source info available)
+C  [ucrtbase.dll+0x37b0]  (no source info available)
+C  [KERNEL32.DLL+0x2e8d7]  (no source info available)
+C  [ntdll.dll+0xb14fc]  (no source info available)
+
+Lock stack of current Java thread (top to bottom):
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007ff9aad08c48, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+Total: 0
+
+Other Threads:
+  0x0000021a984cd870 WorkerThread "GC Thread#0"                     [id=19204, stack(0x00000081a2500000,0x00000081a2600000) (1024K)]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ff9aa379600]
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x00007ff9aad8eb90] Heap_lock - owner thread: 0x0000021a984b1690
+
+Heap address: 0x00000000fc000000, size: 64 MB, Compressed Oops mode: 32-bit
+
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 1.
+UseCompressedClassPointers 1, UseCompactObjectHeaders 0
+Narrow klass pointer bits 32, Max shift 3
+Narrow klass base: 0xffffffffffffffff, Narrow klass shift: -1
+Encoding Range: [0xffffffffffffffff - 0x000000007fffffff), (2147483648 bytes)
+Klass Range:    [0x0000000000000000 - 0x0000000000000000), (0 bytes)
+Klass ID Range:  [4294967295 - 0) (1)
+No protection zone.
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 5 size 8 Array Of Cards #cards 10 size 36 Howl #buckets 4 coarsen threshold 1843 Howl Bitmap #cards 512 size 80 coarsen threshold 460 Card regions per heap region 1 cards per card region 2048
+
+Heap:
+ garbage-first heap   total reserved 65536K, committed 0K, used 0K [0x00000000fc000000, 0x0000000100000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, TAMS=top-at-mark-start, PB=parsable bottom
+
+Card table byte_map: [0x0000021a97ae0000,0x0000021a97b00000] _byte_map_base: 0x0000021a97300000
+
+GC Heap Usage History (0 events):
+No events
+
+Metaspace Usage History (0 events):
+No events
+
+Dll operation events (2 events):
+Event: 0.019 Attempting to load shared library C:\Program Files\Android\Android Studio\jbr\bin\java.dll
+Event: 0.023 Loaded shared library C:\Program Files\Android\Android Studio\jbr\bin\java.dll
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Memory protections (0 events):
+No events
+
+Nmethod flushes (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+0x00007ff685970000 - 0x00007ff68597a000 	C:\Program Files\Android\Android Studio\jbr\bin\java.exe
+0x00007ffa51ae0000 - 0x00007ffa51d40000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ffa50540000 - 0x00007ffa50607000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ffa4f270000 - 0x00007ffa4f63a000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ffa4b480000 - 0x00007ffa4b51c000 	C:\WINDOWS\SYSTEM32\apphelp.dll
+0x00007ffa4f790000 - 0x00007ffa4f8db000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ffa3e7e0000 - 0x00007ffa3e7f6000 	C:\Program Files\Android\Android Studio\jbr\bin\jli.dll
+0x00007ffa32ca0000 - 0x00007ffa32cbb000 	C:\Program Files\Android\Android Studio\jbr\bin\VCRUNTIME140.dll
+0x00007ffa4fb80000 - 0x00007ffa4fd4c000 	C:\WINDOWS\System32\USER32.dll
+0x00007ffa4f180000 - 0x00007ffa4f1a7000 	C:\WINDOWS\System32\win32u.dll
+0x00007ffa2dc90000 - 0x00007ffa2df29000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.3575_none_3e0d5430e32ff727\COMCTL32.dll
+0x00007ffa51a70000 - 0x00007ffa51a9a000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ffa51680000 - 0x00007ffa51729000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ffa4ed50000 - 0x00007ffa4ee81000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ffa4f6e0000 - 0x00007ffa4f783000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ffa51470000 - 0x00007ffa5149f000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007ffa49030000 - 0x00007ffa4903c000 	C:\Program Files\Android\Android Studio\jbr\bin\vcruntime140_1.dll
+0x00007ffa28020000 - 0x00007ffa280ad000 	C:\Program Files\Android\Android Studio\jbr\bin\msvcp140.dll
+0x00007ff9a9fa0000 - 0x00007ff9aae86000 	C:\Program Files\Android\Android Studio\jbr\bin\server\jvm.dll
+0x00007ffa51570000 - 0x00007ffa51622000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ffa514c0000 - 0x00007ffa51566000 	C:\WINDOWS\System32\sechost.dll
+0x00007ffa4f8e0000 - 0x00007ffa4f9f6000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ffa4fa00000 - 0x00007ffa4fa74000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ffa4e980000 - 0x00007ffa4e9de000 	C:\WINDOWS\SYSTEM32\POWRPROF.dll
+0x00007ffa4b3e0000 - 0x00007ffa4b3eb000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ffa46ab0000 - 0x00007ffa46ae6000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ffa4e960000 - 0x00007ffa4e974000 	C:\WINDOWS\SYSTEM32\UMPDC.dll
+0x00007ffa4da90000 - 0x00007ffa4daaa000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007ffa3ef30000 - 0x00007ffa3ef3a000 	C:\Program Files\Android\Android Studio\jbr\bin\jimage.dll
+0x00007ffa4c4f0000 - 0x00007ffa4c731000 	C:\WINDOWS\SYSTEM32\DBGHELP.DLL
+0x00007ffa500a0000 - 0x00007ffa50423000 	C:\WINDOWS\System32\combase.dll
+0x00007ffa51920000 - 0x00007ffa519f6000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007ffa37c40000 - 0x00007ffa37c79000 	C:\WINDOWS\SYSTEM32\dbgcore.DLL
+0x00007ffa4f640000 - 0x00007ffa4f6d9000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+0x00007ffa2db30000 - 0x00007ffa2db4e000 	C:\Program Files\Android\Android Studio\jbr\bin\java.dll
+0x00007ffa4ff00000 - 0x00007ffa50096000 	C:\WINDOWS\System32\ole32.dll
+0x00007ffa50800000 - 0x00007ffa50f29000 	C:\WINDOWS\System32\SHELL32.dll
+0x00007ffa4f010000 - 0x00007ffa4f178000 	C:\WINDOWS\System32\wintypes.dll
+
+JVMTI agents: none
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Program Files\Android\Android Studio\jbr\bin;C:\WINDOWS\SYSTEM32;C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.3575_none_3e0d5430e32ff727;C:\Program Files\Android\Android Studio\jbr\bin\server
+
+VM Arguments:
+jvm_args: -Xmx64m -Xms64m -Dorg.gradle.appname=gradlew 
+java_command: D:\shopgrad\\gradle\wrapper\gradle-wrapper.jar assembleDebug --console=plain -q
+java_class_path (initial): D:\shopgrad\\gradle\wrapper\gradle-wrapper.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 3                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 10                                        {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+   size_t InitialHeapSize                          = 67108864                                  {product} {command line}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MarkStackSizeMax                         = 536870912                                 {product} {ergonomic}
+   size_t MaxHeapSize                              = 67108864                                  {product} {command line}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 67108864                                  {product} {command line}
+    uintx NonNMethodCodeHeapSize                   = 5898240                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122945536                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122945536                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251789312                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 67108864                               {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Release file:
+<release file has not been read>
+Environment Variables:
+JAVA_HOME=C:/Program Files/Android/Android Studio/jbr
+PATH=C:\Program Files\Git\mingw64\bin;C:\Program Files\Git\usr\bin;C:\Users\ELITEBOOK\bin;C:\Users\ELITEBOOK\AppData\Local\devin\cli\tools\fd\10.2.0;C:\Users\ELITEBOOK\.android\studio\agent\runtimes\node\v26.15.0\node-v26.15.0-win-x64;C:\Program Files\PostgreSQL\14\bin;C:\Program Files\PowerShell\7;C:\Program Files\nodejs;C:\Program Files\HP\Common\HPDestPlgIn;C:\Program Files (x86)\HP\Common\HPDestPlgIn;C:\Windows\System32;C:\Users\ELITEBOOK\.cargo\bin;C:\Program Files\PostgreSQL\14\bin;C:\Users\ELITEBOOK\AppData\Local\Microsoft\WindowsApps;C:\Users\ELITEBOOK\AppData\Local\Programs\Microsoft VS Code\Microsoft VS Code\bin;C:\Users\ELITEBOOK\AppData\Local\GitHubDesktop\bin;C:\Users\ELITEBOOK\AppData\Local\Yarn\bin;C:\flutter_windows_3.29.3-stable;C:\flutter_windows_3.29.3-stable\flutter;C:\Users\ELITEBOOK\AppData\Local\Python\bin;C:\Users\ELITEBOOK\AppData\Local\Muse Hub\lib;C:\Users\ELITEBOOK\AppData\Local\Programs\Windsurf\bin;C:\Program Files\heroku\bin;C:\Program Files\nodejs;C:\Users\ELITEBOOK\AppData\Roaming\npm;C:\Users\ELITEBOOK\AppData\Local\Programs\Devin\bin;C:\Program Files\HP\Common\HPDestPlgIn;C:\Program Files (x86)\HP\Common\HPDestPlgIn;C:\Users\ELITEBOOK\AppData\Local\devin\cli\bin;C:\Users\ELITEBOOK\AppData\Local\Programs\Microsoft VS Code\Microsoft VS Code\bin\copilot-shim;C:\src\flutter\bin;C:\Users\ELITEBOOK\AppData\Local\Microsoft\WinGet\Packages\Google.DartSDK_Microsoft.Winget.Source_8wekyb3d8bbwe\dart-sdk\bin
+USERNAME=KEKELI
+TERM=xterm-256color
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD
+TMP=C:\Users\ELITEB~1\AppData\Local\Temp
+TEMP=C:\Users\ELITEB~1\AppData\Local\Temp
+
+
+
+
+Compilation memory statistics disabled.
+
+Periodic native trim disabled
+
+JNI global refs:
+JNI global refs: 0, weak refs: 0
+
+JNI global refs memory usage: 0, weak refs: 0
+
+Process memory usage:
+Resident Set Size: 14932K (0% of 16074052K total physical memory with 1641380K free physical memory)
+
+OOME stack traces (most recent first):
+Classloader memory used:
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 11 , 64 bit Build 26100 (10.0.26100.3575)
+OS uptime: 0 days 14:08 hours
+Hyper-V role detected
+
+CPU: total 12 (initial active 12) (12 cores per cpu, 2 threads per core) family 23 model 96 stepping 1 microcode 0x8600109, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4a, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, clmul, bmi1, bmi2, adx, sha, fma, vzeroupper, clflush, clflushopt, clwb, hv, rdtscp, rdpid, f16c
+Processor Information for the first 12 processors :
+  Max Mhz: 2100, Current Mhz: 2100, Mhz Limit: 2100
+
+Memory: 4k page, system-wide physical 15697M (1602M free)
+TotalPageFile size 20829M (AvailPageFile size 3M)
+current process WorkingSet (physical memory assigned to process): 14M, peak: 14M
+current process commit charge ("private bytes"): 62M, peak: 63M
+
+vm_info: OpenJDK 64-Bit Server VM (25.0.4.1+-16960414-b635.79) for windows-amd64 JRE (25.0.4.1+-16960414-b635.79), built on 2026-11-17T23:32:45Z with MS VC++ 16.10 / 16.11 (VS2019)
+
+END.
