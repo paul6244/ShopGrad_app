@@ -32,6 +32,7 @@ import com.example.shopgrad.ui.screens.HomeScreen
 import com.example.shopgrad.ui.screens.OrdersScreen
 import com.example.shopgrad.ui.screens.ProfileScreen
 import com.example.shopgrad.ui.screens.SettingsScreen
+import com.example.shopgrad.ui.screens.SplashScreen
 import com.example.shopgrad.ui.theme.ShopGradTheme
 import com.example.shopgrad.viewmodel.ShopViewModel
 
@@ -67,6 +68,7 @@ fun MainAppContent(viewModel: ShopViewModel) {
     var currentTab by remember { mutableStateOf(AppScreen.HOME) }
     var destination by remember { mutableStateOf(NavigationDestination.MAIN_TABS) }
     var authReturnDestination by remember { mutableStateOf<NavigationDestination?>(null) }
+    var showSplash by remember { mutableStateOf(true) }
 
     val goToCheckout = {
         if (viewModel.currentUser.value == null) {
@@ -99,7 +101,7 @@ fun MainAppContent(viewModel: ShopViewModel) {
             .fillMaxSize()
             .testTag("main_scaffold"),
         bottomBar = {
-            if (destination == NavigationDestination.MAIN_TABS) {
+            if (!showSplash && destination == NavigationDestination.MAIN_TABS) {
                 AppBottomBar(
                     currentScreen = currentTab,
                     favoritesCount = favorites.size,
@@ -113,7 +115,9 @@ fun MainAppContent(viewModel: ShopViewModel) {
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            when (destination) {
+            if (showSplash) {
+                SplashScreen(onFinished = { showSplash = false })
+            } else when (destination) {
                 NavigationDestination.MAIN_TABS -> {
                     when (currentTab) {
                         AppScreen.HOME -> HomeScreen(
